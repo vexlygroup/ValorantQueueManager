@@ -1,0 +1,316 @@
+Quero criar um app saas web que organiza filas de partidas para valorant, onde junta players para partidas personalizadas, com rank interno de pontuação (por níveis, até nível 20), no estilo da Gamers Club, mas para Valorant. Deve ser um MVP, básico e funcional.
+
+Devem funcionar da seguinte forma:
+- Os jogadores podem criar uma conta no site, usando a conta no Discord ou conta anonima para testes, nao deve ter integração direta com a Riot Games, após o jogador criar sua conta no site com o Discord, ele precisará inserir a tag da Riot (no formato nick#TAG), sem vinculação com a Riot. Essa tag servirá para validarmos os resultados das partidas usando a API HENRIKDEV
+- Todos os jogadores começam no nível 1, os jogadores ganham ou perdem pontos pelo seu desempenho nas partidas.
+- O jogador pode criar salas (chamadas de times), que seria o sistema de fila para encontrar outros jogadores, onde cada time deve ser completado com 5 jogadores ao todo, para encontrar outro time com mais 5 jogadores para iniciarem a partida, precisando de 10 pessoas para iniciar a partida.
+- Quando ambos os times derem "buscar partida", irão aparecer um para o outro, para aceitarem ou declinarem a partida com o outro time.
+- O jogador também deve poder entrar em times já criados por outros jogadores, quando um time é criado, ele aparece na "fila", permitindo que o jogador escolha e entre nos times visualizados.
+- O jogador que criar o time, deve ser considerado o "Capitão" do lobby, identificado com um badget, é importante ter definido o "Capitão", pois ele quem irá precisar realizar ações posteriormente.
+- O time deve ter um nome, sendo nomeado com o nick do jogador que o criou.
+- Na fila, onde aparecem os times, deve mostrar a foto (a foto deve ser buscada via API HENRIKDEV e armazenada no banco de dados do jogador) e nome do jogador e a quantidade de pontos individual, também deve mostrar a quantidade de pontos do time, somando os pontos de cada jogador presente no time.
+- Na sala de criação do time, deve conter um chat, o histórico desse chat é válido somente enquanto o time estiver sendo criado, após ir para o pré-game, os histórico desse chat deve ser excluido do banco de dados.
+- O sistema deve automaticamente encontrar times com a pontuação geral parecida. Quando ambos os times aceitarem a partida, deve iniciar o pré-game, onde irá ser organizado de forma aleatória um time para ser "atacante" e o outro time para ser "defensor" (isso será necessário para organizar a partida dentro do valorant depois. Nessa tela deve ser possível visualizar os dois lobbys, um de cada lado, onde no meio terá outras informações.
+- Na tela de pré-game, deve ter um botão de "sair", caso um dos jogadores clique em sair, deve ser cancelado o pré-game, e os jogadores voltam para a fila no mesmo time, para encontrar outra partida.
+- Na tela de pré-game, deve ter disponível um chat do pré-game, onde os jogadores falam em um chat aberto entre os 2 time.
+- Ainda na tela de pré-game, após 10 segundos da montagem da pré-partida, os jogadores de cada time, devem participar da votação de mapa, onde mostrará os mapas disponíveis (definido pelos administradores, pois o Valorant tem uma rotação de mapa a cada temporada, os adms devem poder mudar os mapas disponíveis na rotação, onde só ficarão disponíveis os mapas para votação que estiver disponíveis pelos adms), só deve ser permitido votar em 1 mapa por jogador.
+- O sistema de votação de mapas deve ser da seguinte forma: cada jogador pode colocar 1 voto em cada mapa, caso dê empate, é definido de forma aleatória algum dos mapas mais votados.
+- Após concluida a votação, deve mostrar o nome do mapa definido, 1 dos capitões do time, deve ser sorteado de forma aleatória para ser o "Capitão Master", para esse capitão master, deve aparecer uma tela informando que ele deve criar a sala personalizada com o mapa votado e colar em um campo o código de convite da sala. Quando ele colar e enviar o código de convite da sala, deve ser mostrado para os jogadores no chat o código pelo sistema, para que os jogadores conectem, após o código ser disponibilizado, deve iniciar uma contagem de 1 minuto para que os jogadores se conectem. Na tela de cada jogador, deve aparecer um botão de "conectado", onde o jogador deve clicar para informar que ele se conectou na sala personalizada, os jogadores devem poder acompanhar visualmente quais jogadores se conectaram e quais ainda faltam.
+- Quando der partida iniciada, a tela para os jogadores deve mudar e informar que está "em partida", ao final da partida, os jogadores devem clicar em "Partida finalizada", e a API HENRIKDEV deve buscar no histórico dos jogadores a última partida nos últimos minutos, para buscar as informações e armazenar as estatíssticas de cada jogador. Após cada jogador clicar em "partida finalizada" deve mostrar a tela de avaliação dos jogadores.
+- Quando a partida finalizar, para TODOS os jogadores, deve mostrar uma tela de avaliação, onde mostra todos os jogadores da partida (de ambos os times), e o jogador pode avaliar ao outro jogador com um voto Positivo, Negativo ou Neutro. Esse voto deve ser computado no profile do jogador que o recebeu.
+
+o diferencial será a participação da comunidade de jogadores, para transformar em uma comunidade melhor, permitindo que seja possível avaliar os jogadores da parte ao fim de cada partida.
+quero algo funcional, que eu consiga posteriormente melhorar, mas que funcione o básico por agora.
+
+# Guia visual (derivado do layout de referência)
+
+**Paleta (tokens):**
+
+* `--bg-900` #0B0E14 (fundo principal)
+* `--bg-800` #111522 (cards)
+* `--ink-100` #E6EAF7 (texto claro)
+* `--ink-400` #9BA4C7 (texto secundário)
+* `--primary` #6B00F6 (roxo ação)
+* `--primary-600` #5A00CD (hover)
+* `--teal` #68D0D6 (segundo destaque)
+* `--warn` #F66D18 (alerta)
+* `--success` #28C76F
+* `--stroke` #242B3D (borda sutil), `--stroke-strong` #2E3650
+
+**Tipografia:** Montserrat (Light/Regular/Medium/Bold).
+
+* H1 28/36, H2 22/30, H3 18/26, Body 14/22, Micro 12/18.
+* Tudo em **uppercase** apenas em CTAs/labels.
+
+**Elevations & borda:**
+
+* Cards com radius 14–20px; sombra suave (blur 30, alpha 0.25).
+* Borda 1px `--stroke` sempre (melhora leitura no dark).
+
+**Botões (variantes):**
+
+* Primary (roxo), Secondary (teal outline), Ghost (ink-400 hover bg-800), Danger (warn).
+* Altura 44/48px, ícone 18–20px à esquerda.
+* Estados: hover, focus ring 2px `--primary`, loading (spinner sutil).
+
+**Badges:**
+
+* “CAPITÃO”, “EM BUSCA”, “COMPLETO 5/5”, “ATACANTE/DEFENSOR” (chip sólido com sombras internas leves).
+
+**Campos:**
+
+* Inputs/Selects com ícone fantasma, label 12, placeholder ink-400.
+* Switch/checkbox com glow leve em active (teal).
+
+**Componentes chave do tema:**
+
+* **Sidebar vertical** (64–72px ícones colapsado / 280px expandido).
+* **Header** compacto com busca, sino, avatar.
+* **Cards de time** com thumb do capitão, lista de membros em mini-avatars e barra de pontos do time.
+* **Chat** bolhas minimal, sem avatar repetido; “mensagem do sistema” em teal.
+* **Grid de mapas**: tiles 3–4 col, thumb + nome + barra de voto.
+
+---
+
+# Inventário de componentes (para reaproveitar em todas telas)
+
+1. **CardTime**
+
+* Top: avatar capitão + nome (ex.: “Time do Zenon”) + badge **CAPITÃO**.
+* Middle: fila de mini-avatars (até 5), soma de pontos (“Team Pts: 2.980”), slots livres com `+`.
+* Bottom: ações `VER/ENTRAR` (secondary) e status (“3/5”).
+* Estado: `disabled` se lotado, `searching` com pulso roxo.
+
+2. **ListaMembros**
+
+* Linha: avatar, nick, **pts**, badge “CAPITÃO” se for, botão `REMOVER` (capitão apenas).
+
+3. **ChatEfemero**
+
+* Header com aviso “Histórico será apagado ao avançar.”
+* Input com `Enter` = enviar; mensagem do sistema em teal.
+
+4. **MatchModal**
+
+* Painel com **Time A x Time B**, soma de pontos, média, timeline “Buscando → Pareado”.
+* Botões grandes: **ACEITAR** (roxo), **RECUSAR** (ghost). Timer 15s.
+
+5. **GridMapas**
+
+* Tile com thumbnail, nome, badge “ATIVO/INATIVO” (em Admin) ou contador de votos (no pré-game).
+* Estado `selected` por jogador (bordas roxas), barra de progresso global teal.
+
+6. **PainelPréGame**
+
+* Coluna esquerda (Time A), centro (chat + timers + status), direita (Time B).
+* Chips “ATACANTE/DEFENSOR” sorteados; botão **SAIR** (ghost danger).
+
+7. **CapitãoMasterCTA**
+
+* Banner roxo “Você é o CAPITÃO MASTER”, input “Código da sala” + **ENVIAR**.
+* Após envio: broadcast no chat + **Timer 1:00** com lista “Conectado ✅ / Aguardando …”.
+
+8. **ResumoPósPartida**
+
+* Spinner “Buscando na HenrikDev…”, fallback com retry.
+* Tabela simples stats (K/D/A, ACS se vier) + delta de pontos.
+
+9. **MatrizAvaliação**
+
+* Grid 2–5 col (responsivo) com todos os 10 jogadores: avatar, nick, pts + 3 botões (👍/😐/👎).
+* Bloqueia voto no próprio card.
+
+10. **TabelaRanking**
+
+* Colunas: #, jogador, nível (1–20), pontos, W/L. Sticky header.
+
+---
+
+# Telas (MVP) — estrutura e estados
+
+## 1. Login / Welcome
+
+* Hero à esquerda (ilustração agente estilo referência), à direita bloco com:
+
+  * H2 “Jogue customs ranqueadas sem dor de cabeça.”
+  * Botões: **ENTRAR COM DISCORD** (primary), **ENTRAR COMO CONVIDADO** (ghost).
+  * Link “Ver ranking” (secondary link).
+* Rodapé mini com “Sem integração com Riot. Usamos sua Riot Tag apenas para validar via HenrikDev.”
+
+**Estados:** loading OAuth, erro OAuth, modo convidado habilitado.
+
+---
+
+## 2. Setup de Perfil
+
+* Card central:
+
+  * Input **Nick de exibição**.
+  * Input **Riot ID (nick#TAG)** com validação inline.
+  * Switch “Exibir meu Discord no perfil público”.
+  * **SALVAR E CONTINUAR** (primary).
+* Tooltip: “Tentaremos buscar sua foto via HenrikDev; se falhar, você pode trocar depois.”
+
+---
+
+## 3. Home / Fila
+
+* **Sidebar**: ícones de navegação (Fila, Criar Time, Ranking, Perfil, Admin se role).
+* **Header**: busca por time/capitão, filtros (Região, Faixa de Pontos, “Somente com vagas”).
+* **Grade de CardTime**.
+* **CTA flutuante**: **CRIAR TIME** (primary, canto superior direito).
+
+**Empty state:** ilustração + “Nenhum time agora. Crie o seu e comece a busca.”
+
+---
+
+## 4. Criar Time / Lobby do Time
+
+* Layout 2 col:
+
+  * **Col. esquerda**
+
+    * Heading: “Time do {SeuNick}” + badge **CAPITÃO**
+    * **ListaMembros** (5 slots) + soma de pontos do time.
+    * Botões: **INICIAR BUSCA** (primary – habilita só com 5/5 para qualidade), **COPIAR LINK** (secondary).
+  * **Col. direita**
+
+    * **ChatEfemero** (aviso de limpeza ao avançar).
+
+**Edge:** capitão sai → transfere pro membro mais antigo; se último sair → fecha time.
+
+---
+
+## 5. Ver/Entrar em Time
+
+* Card detalhado do time + **ENTRAR NO TIME** (primary).
+* Aviso: “Capitão pode remover membros antes de buscar a partida.”
+
+**Erros:** lotou → modal “Time ficou completo.”
+
+---
+
+## 6. Matchmaking
+
+* Após ambos apertarem **INICIAR BUSCA**, exibir **MatchModal** ao achar oponente:
+
+  * **ACEITAR** (15s) / **RECUSAR**.
+  * Se qualquer recusar/tempo esgotar → volta ao estado “buscando”.
+
+---
+
+## 7. Pré-game
+
+* Layout 3 col:
+
+  * **Time A** (lista 5 + chip **ATACANTE/DEFENSOR**).
+  * **Centro**:
+
+    * Timer “Votação abre em 10s…” → troca para **GridMapas** quando abre.
+    * **Chat global** (efêmero) entre times.
+    * Botão **SAIR** (ghost danger) — cancela pré-game e devolve ambos times à fila.
+  * **Time B** (idem).
+* **Votação:** 1 voto por jogador; barras live; empate → sorteio animado entre mais votados.
+
+---
+
+## 8. Capitão Master + Conexões
+
+* Sorteio banner: “Você é o **CAPITÃO MASTER**.”
+* Campo **Código da sala** + **ENVIAR** → mensagem do sistema no chat.
+* Começa **Timer 1:00** para todos.
+* Lista dos 10 com status **Conectado ✅** (cada um clica no próprio).
+
+**Edge:** não enviou código em 60s → botão “Re-sortear Capitão Master” (uma vez). Falhou de novo → cancela pré-game (mensagem clara).
+
+---
+
+## 9. Em Partida
+
+* Tela bloqueada com **status**, mapa escolhido, lados.
+* Botão **PARTIDA FINALIZADA** (primary) visível para todos (não encerra nada no servidor, só dispara validação).
+
+---
+
+## 10. Pós-partida (Stats + Avaliação)
+
+* **Loader** “Buscando sua última partida na HenrikDev…”
+* Se OK: mostrar **ResumoPósPartida** (tabela curta + delta pontos).
+* Em seguida, **MatrizAvaliação** com os 10 jogadores (👍/😐/👎).
+* **ENVIAR AVALIAÇÕES** (primary). Toast “Obrigado. Sua avaliação ajuda a comunidade.”
+
+**Fallback:** falha API → “Tentar novamente em 60s” (máx. 3 tentativas); marca tentativa.
+
+---
+
+## 11. Perfil do Jogador
+
+* Hero com avatar (HenrikDev), nick, **Nível 1–20**, pontos, badges.
+* Tabs: **Estatísticas | Histórico**.
+* Estatísticas: winrate, KD, ACS (se vier), reputação (barras Pos/Neu/Neg + cor agregada).
+* Histórico: tabela Data, Mapa, Resultado, +/− pontos.
+
+---
+
+## 12. Ranking (Top 100)
+
+* Filtros: Season (fixo no MVP), Região (opcional).
+* **TabelaRanking** com sticky header.
+* Card fixo “Sua posição” no topo.
+
+---
+
+## 13. Configurações
+
+* Conta: Discord vinculado/Convidado; botão “Vincular Discord”.
+* Riot Tag: editar + validar.
+* Privacidade: switches.
+* Botão **SAIR** (danger ghost).
+
+---
+
+## 14. Admin – Rotação de Mapas
+
+* **GridMapas** com toggle **ATIVO/INATIVO** por mapa.
+* **SALVAR ROTAÇÃO** (primary).
+* Texto de ajuda: “Apenas mapas ativos aparecem na votação.”
+
+---
+
+# Padrões de responsividade
+
+* **≤1024px:** sidebar colapsada (ícones), filtros viram drawer, pré-game vira tabs (“Seu time | Adversário”), votação 2 col.
+* **≤768px:** cards full-width, chat vira aba, avaliação 2 col.
+
+---
+
+# Microinterações (rapidamente)
+
+* Hover em cards com “glow” sutil roxo/teal.
+* Aceitar/Recusar com contagem regressiva radial nos botões.
+* Sorteio de mapa com “pulse” e confete mínimo (teal).
+* Timer 1:00 com progress bar no topo da tela.
+
+---
+
+# Estrutura Figma (pra acelerar)
+
+* **Página 01 – Design System:** Cores, Tipos, Botões, Inputs, Badges, Avatares, Cards, Chat, Tiles de mapa, Tabelas.
+* **Página 02 – Layouts:**
+
+  * `01 Login`
+  * `02 Setup Perfil`
+  * `03 Fila` (empty + list)
+  * `04 Lobby` (capitão / membro)
+  * `05 Matchmaking` (busca / modal pareado)
+  * `06 Pré-game` (voto fechado/aberto/resultado)
+  * `07 Capitão Master` (antes/depois código)
+  * `08 Em partida`
+  * `09 Pós-partida` (ok/falha)
+  * `10 Avaliação`
+  * `11 Perfil`
+  * `12 Ranking`
+  * `13 Config`
+  * `14 Admin Mapas`
+
+Use **Auto Layout** e um grid de 12 col / 24 gutter / 1200 container. Componentize tudo que listei.

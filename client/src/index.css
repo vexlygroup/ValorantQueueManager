@@ -132,76 +132,93 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 221 30% 5%;
+  /* Gamers Club inspired colors - #0B0E14 */
+  --background: 221 29% 6%;
 
-  --foreground: 228 35% 92%;
+  /* Text primary - #E6EAF7 */
+  --foreground: 226 55% 94%;
 
-  --border: 228 20% 16%;
+  /* Border - #242B3D */
+  --border: 223 26% 19%;
 
-  --card: 221 28% 7%;
+  /* Cards - #111522 */
+  --card: 226 33% 10%;
 
-  --card-foreground: 228 35% 92%;
+  --card-foreground: 226 55% 94%;
 
-  --card-border: 228 20% 18%;
+  /* Card border slightly stronger */
+  --card-border: 226 27% 25%;
 
-  --sidebar: 221 26% 9%;
+  /* Sidebar slightly lighter than background */
+  --sidebar: 221 28% 8%;
 
-  --sidebar-foreground: 228 35% 92%;
+  --sidebar-foreground: 226 55% 94%;
 
-  --sidebar-border: 228 20% 20%;
+  /* Sidebar border - #2E3650 */
+  --sidebar-border: 226 27% 25%;
 
-  --sidebar-primary: 267 100% 48%;
+  /* Primary purple - #6B00F6 */
+  --sidebar-primary: 266 100% 48%;
 
-  --sidebar-primary-foreground: 267 100% 98%;
+  --sidebar-primary-foreground: 266 100% 98%;
 
-  --sidebar-accent: 186 54% 12%;
+  /* Teal accent - #68D0D6 */
+  --sidebar-accent: 183 57% 42%;
 
-  --sidebar-accent-foreground: 186 54% 92%;
+  --sidebar-accent-foreground: 183 57% 94%;
 
-  --sidebar-ring: 267 100% 58%;
+  --sidebar-ring: 266 100% 58%;
 
-  --popover: 228 20% 12%;
+  --popover: 226 32% 12%;
 
-  --popover-foreground: 228 35% 92%;
+  --popover-foreground: 226 55% 94%;
 
-  --popover-border: 228 20% 22%;
+  --popover-border: 226 27% 22%;
 
-  --primary: 267 100% 48%;
+  /* Primary purple - #6B00F6 */
+  --primary: 266 100% 48%;
 
-  --primary-foreground: 267 100% 98%;
+  --primary-foreground: 266 100% 98%;
 
-  --secondary: 228 18% 15%;
+  /* Secondary - darker subtle */
+  --secondary: 226 20% 15%;
 
-  --secondary-foreground: 228 35% 92%;
+  --secondary-foreground: 226 55% 94%;
 
+  /* Muted text secondary - #9BA4C7 */
   --muted: 228 16% 14%;
 
-  --muted-foreground: 228 20% 68%;
+  --muted-foreground: 228 29% 69%;
 
-  --accent: 186 8% 13%;
+  /* Teal accent darker - #68D0D6 */
+  --accent: 183 57% 22%;
 
-  --accent-foreground: 186 30% 88%;
+  --accent-foreground: 183 57% 94%;
 
-  --destructive: 16 93% 35%;
+  /* Warning - #F66D18 */
+  --destructive: 23 92% 53%;
 
-  --destructive-foreground: 16 93% 98%;
+  --destructive-foreground: 23 92% 98%;
 
-  --input: 228 25% 45%;
-  --ring: 267 100% 58%;
-  --chart-1: 267 100% 68%;
-  --chart-2: 186 54% 65%;
-  --chart-3: 16 93% 68%;
-  --chart-4: 142 71% 65%;
+  --input: 228 29% 50%;
+  --ring: 266 100% 58%;
+  
+  /* Chart colors */
+  --chart-1: 266 100% 68%;
+  --chart-2: 183 57% 62%;
+  --chart-3: 23 92% 68%;
+  --chart-4: 147 67% 65%;
   --chart-5: 30 100% 68%;
 
-  --shadow-2xs: 0px 2px 0px 0px hsl(221 30% 3% / 0.00);
-  --shadow-xs: 0px 2px 0px 0px hsl(221 30% 3% / 0.00);
-  --shadow-sm: 0px 2px 0px 0px hsl(221 30% 3% / 0.00), 0px 1px 2px -1px hsl(221 30% 3% / 0.00);
-  --shadow: 0px 2px 0px 0px hsl(221 30% 3% / 0.00), 0px 1px 2px -1px hsl(221 30% 3% / 0.00);
-  --shadow-md: 0px 2px 0px 0px hsl(221 30% 3% / 0.00), 0px 2px 4px -1px hsl(221 30% 3% / 0.00);
-  --shadow-lg: 0px 2px 0px 0px hsl(221 30% 3% / 0.00), 0px 4px 6px -1px hsl(221 30% 3% / 0.00);
-  --shadow-xl: 0px 2px 0px 0px hsl(221 30% 3% / 0.00), 0px 8px 10px -1px hsl(221 30% 3% / 0.00);
-  --shadow-2xl: 0px 2px 0px 0px hsl(221 30% 3% / 0.00);
+  /* Subtle shadows for depth */
+  --shadow-2xs: 0px 2px 4px 0px hsl(221 30% 3% / 0.15);
+  --shadow-xs: 0px 2px 6px 0px hsl(221 30% 3% / 0.20);
+  --shadow-sm: 0px 4px 8px 0px hsl(221 30% 3% / 0.25), 0px 1px 2px -1px hsl(221 30% 3% / 0.15);
+  --shadow: 0px 6px 12px 0px hsl(221 30% 3% / 0.25), 0px 2px 4px -1px hsl(221 30% 3% / 0.20);
+  --shadow-md: 0px 8px 16px 0px hsl(221 30% 3% / 0.25), 0px 4px 8px -2px hsl(221 30% 3% / 0.20);
+  --shadow-lg: 0px 12px 24px 0px hsl(221 30% 3% / 0.25), 0px 6px 12px -4px hsl(221 30% 3% / 0.20);
+  --shadow-xl: 0px 16px 32px 0px hsl(221 30% 3% / 0.25), 0px 8px 16px -6px hsl(221 30% 3% / 0.25);
+  --shadow-2xl: 0px 24px 48px 0px hsl(221 30% 3% / 0.30);
 
 }
 

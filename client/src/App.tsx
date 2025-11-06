@@ -8,7 +8,9 @@ import Login from "@/pages/Login";
 import ProfileSetup from "@/pages/ProfileSetup";
 import Queue from "@/pages/Queue";
 import TeamLobby from "@/pages/TeamLobby";
-import PreGame from "@/pages/PreGame";
+import MatchAcceptance from "@/pages/MatchAcceptance";
+import MapVoting from "@/pages/MapVoting";
+import PostVoting from "@/pages/PostVoting";
 import Evaluation from "@/pages/Evaluation";
 
 function Router() {
@@ -18,7 +20,9 @@ function Router() {
       <Route path="/setup" component={ProfileSetup} />
       <Route path="/queue" component={Queue} />
       <Route path="/team/:id" component={TeamLobby} />
-      <Route path="/pregame/:id" component={PreGame} />
+      <Route path="/match-accept/:id" component={MatchAcceptance} />
+      <Route path="/map-voting/:id" component={MapVoting} />
+      <Route path="/post-voting/:id" component={PostVoting} />
       <Route path="/evaluation/:id" component={Evaluation} />
       <Route component={NotFound} />
     </Switch>

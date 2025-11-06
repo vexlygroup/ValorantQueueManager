@@ -1,150 +1,243 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import PlayerRow from "@/components/PlayerRow";
-import ChatMessage from "@/components/ChatMessage";
-import StatusBadge from "@/components/StatusBadge";
-import { Copy, Send, ArrowLeft } from "lucide-react";
+import LobbyCard from "@/components/LobbyCard";
+import { Search, MessageSquare, ChevronRight, Users } from "lucide-react";
 import { useState } from "react";
 
 export default function TeamLobby() {
-  const [message, setMessage] = useState("");
+  const [isPrivate, setIsPrivate] = useState(false);
+  const [levelRange, setLevelRange] = useState([1, 21]);
 
-  //todo: remove mock functionality
   const teamMembers = [
-    { id: "1", name: "Zenon", points: 1250, isCaptain: true },
-    { id: "2", name: "Player2", points: 980 },
-    { id: "3", name: "Player3", points: 1100 },
+    { id: "1", name: "pava", rank: 10, badges: ["VET", "TOP"], isCaptain: true },
+    { id: "2", name: "p334r", rank: 8, badges: ["PRO"] },
+    { id: "3", name: "p334r", rank: 7, badges: ["ACE"] },
+    { id: "4", name: "francisco", rank: 9, badges: ["MVP"] },
+    { id: "5", name: "GQn~", rank: 11, badges: ["GC"] }
   ];
 
-  const totalPoints = teamMembers.reduce((sum, p) => sum + p.points, 0);
-  const isFull = teamMembers.length >= 5;
-
-  const chatMessages = [
-    { player: { name: "Zenon" }, message: "Fala galera!", timestamp: "14:30" },
-    { player: { name: "Player2" }, message: "E ai, bora jogar?", timestamp: "14:31" },
-    { isSystem: true, message: "Player3 entrou no time", timestamp: "14:32" }
+  const mockTeams = [
+    {
+      teamName: "Time Oxxxxxxxxxxiiiiiii",
+      country: "br",
+      captain: { id: "1", name: "Oxx", rank: 10, isCaptain: true },
+      members: [
+        { id: "1", name: "Oxx", rank: 10 },
+        { id: "2", name: "P2", rank: 8 },
+        { id: "3", name: "P3", rank: 7 }
+      ]
+    },
+    {
+      teamName: "Time Gaia",
+      country: "br",
+      captain: { id: "4", name: "Gaia", rank: 12, isCaptain: true },
+      members: [
+        { id: "4", name: "Gaia", rank: 12 },
+        { id: "5", name: "P5", rank: 11 },
+        { id: "6", name: "P6", rank: 10 },
+        { id: "7", name: "P7", rank: 9 },
+        { id: "8", name: "P8", rank: 8 }
+      ],
+      isFull: false
+    },
+    {
+      teamName: "Time GstrHenrique",
+      country: "br",
+      captain: { id: "9", name: "Gstr", rank: 15, isCaptain: true },
+      members: [
+        { id: "9", name: "Gstr", rank: 15 },
+        { id: "10", name: "P10", rank: 13 },
+        { id: "11", name: "P11", rank: 12 },
+        { id: "12", name: "P12", rank: 11 },
+        { id: "13", name: "P13", rank: 10 }
+      ],
+      isFull: true,
+      isLocked: true
+    },
+    {
+      teamName: "Time M C Z A O",
+      country: "br",
+      captain: { id: "14", name: "MC", rank: 11, isCaptain: true },
+      members: [
+        { id: "14", name: "MC", rank: 11 },
+        { id: "15", name: "P15", rank: 10 },
+        { id: "16", name: "P16", rank: 9 },
+        { id: "17", name: "P17", rank: 8 },
+        { id: "18", name: "P18", rank: 7 }
+      ],
+      isFull: true
+    }
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="border-b border-border bg-card p-4">
-        <div className="max-w-7xl mx-auto flex items-center gap-4">
-          <Button variant="ghost" size="icon" data-testid="button-back">
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-foreground">Time do Zenon</h1>
-              <StatusBadge type="captain" />
+    <div className="flex h-screen bg-background">
+      {/* Left Sidebar */}
+      <div className="w-64 border-r border-border bg-card flex flex-col">
+        {/* Team Avatar */}
+        <div className="p-4 border-b border-border flex flex-col items-center gap-3">
+          <div className="relative">
+            <div className="h-16 w-16 rounded-full border-2 border-destructive bg-card flex items-center justify-center">
+              <Users className="h-8 w-8 text-destructive" />
             </div>
-            <p className="text-xs text-muted-foreground">{totalPoints} Team Points</p>
+            <div className="absolute -top-1 -right-1 h-5 w-5 rounded-full bg-destructive border-2 border-card" />
           </div>
+          <div className="text-center">
+            <h2 className="font-bold text-sm text-foreground">Time pava</h2>
+            <p className="text-xs text-muted-foreground">Servidor da partida</p>
+          </div>
+
+          <Button 
+            size="sm" 
+            className="w-full uppercase font-bold gap-2 bg-primary"
+            data-testid="button-find-match"
+          >
+            <Search className="h-4 w-4" />
+            Encontrar
+          </Button>
+        </div>
+
+        {/* Settings */}
+        <ScrollArea className="flex-1 p-4" data-testid="scroll-team-settings">
+          <div className="space-y-4">
+            {/* Private Room Toggle */}
+            <div className="flex items-center justify-between">
+              <Label htmlFor="private-room" className="text-xs font-semibold">
+                Sala privada?
+              </Label>
+              <Switch
+                id="private-room"
+                checked={isPrivate}
+                onCheckedChange={setIsPrivate}
+                data-testid="switch-private-room"
+              />
+            </div>
+
+            {/* Team Members */}
+            <div className="space-y-2">
+              {teamMembers.map((member) => (
+                <div
+                  key={member.id}
+                  className="flex items-center gap-2 p-2 rounded bg-background/50 border border-border"
+                >
+                  <div className="h-8 w-8 rounded-full bg-card border border-card-border flex items-center justify-center">
+                    <span className="text-xs font-bold text-muted-foreground">
+                      {member.name.charAt(0).toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1">
+                      <span className="text-xs font-semibold text-foreground truncate">
+                        {member.name}
+                      </span>
+                      {member.isCaptain && (
+                        <Badge className="bg-primary text-primary-foreground text-[8px] px-1 py-0 h-3">
+                          C
+                        </Badge>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1 mt-0.5">
+                      {member.badges.map((badge, i) => (
+                        <Badge key={i} className="h-3 text-[8px] px-1 py-0 bg-primary/20 text-primary border-primary/30">
+                          {badge}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <span className="text-[10px] text-muted-foreground font-semibold">
+                    NORM {member.rank}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Level Restriction */}
+            <div className="space-y-2 pt-2">
+              <Label className="text-xs font-semibold" data-testid="label-level-restriction">Restrição de nível</Label>
+              <div className="space-y-2">
+                <Slider
+                  min={1}
+                  max={21}
+                  step={1}
+                  value={levelRange}
+                  onValueChange={setLevelRange}
+                  className="w-full"
+                  data-testid="slider-level-range"
+                />
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Nível {levelRange[0]}</span>
+                  <span>Nível {levelRange[1]}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Level Notification */}
+            <div className="space-y-2 pt-2">
+              <Label className="text-xs font-semibold">Notificação por level</Label>
+              <div className="grid grid-cols-3 gap-1">
+                {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((level) => (
+                  <Button
+                    key={level}
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-xs"
+                    data-testid={`button-level-${level}`}
+                  >
+                    {level}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </ScrollArea>
+
+        {/* Chat Button */}
+        <div className="p-4 border-t border-border">
+          <Button
+            variant="ghost"
+            className="w-full justify-between hover-elevate"
+            data-testid="button-open-chat"
+          >
+            <span className="text-xs font-semibold uppercase tracking-wide">
+              Chat da sala
+            </span>
+            <ChevronRight className="h-4 w-4" />
+          </Button>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-4">
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <Card className="p-4 border border-card-border">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">
-                  Membros ({teamMembers.length}/5)
-                </h2>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-2"
-                  data-testid="button-copy-link"
-                >
-                  <Copy className="h-3 w-3" />
-                  Copiar Link
-                </Button>
-              </div>
-
-              <div className="space-y-2">
-                {teamMembers.map((member) => (
-                  <PlayerRow
-                    key={member.id}
-                    player={member}
-                    canRemove={!member.isCaptain}
-                    onRemove={() => console.log('Remove', member.name)}
-                  />
-                ))}
-                {Array.from({ length: 5 - teamMembers.length }).map((_, i) => (
-                  <div
-                    key={`empty-${i}`}
-                    className="p-3 rounded-lg border-2 border-dashed border-border flex items-center justify-center text-muted-foreground text-sm"
-                  >
-                    Aguardando jogador...
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-4 pt-4 border-t border-border">
-                <Button
-                  size="lg"
-                  className="w-full uppercase tracking-wide font-bold"
-                  disabled={!isFull}
-                  data-testid="button-start-search"
-                >
-                  {isFull ? 'Iniciar Busca' : `Aguardando ${5 - teamMembers.length} jogadores`}
-                </Button>
-              </div>
-            </Card>
-          </div>
-
-          <div className="space-y-4">
-            <Card className="p-4 border border-card-border flex flex-col h-[600px]">
-              <div className="flex items-center justify-between mb-3 pb-3 border-b border-border">
-                <h2 className="text-sm font-bold text-foreground uppercase tracking-wide">
-                  Chat do Time
-                </h2>
-                <p className="text-xs text-chart-3">
-                  Histórico será apagado ao avançar
-                </p>
-              </div>
-
-              <ScrollArea className="flex-1 pr-4">
-                <div className="space-y-1">
-                  {chatMessages.map((msg, i) => (
-                    <ChatMessage key={i} {...msg} />
-                  ))}
-                </div>
-              </ScrollArea>
-
-              <div className="mt-3 pt-3 border-t border-border">
-                <div className="flex gap-2">
-                  <Input
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Digite sua mensagem..."
-                    className="bg-background border-border"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && message.trim()) {
-                        console.log('Send message:', message);
-                        setMessage("");
-                      }
-                    }}
-                    data-testid="input-chat-message"
-                  />
-                  <Button
-                    size="icon"
-                    onClick={() => {
-                      console.log('Send message:', message);
-                      setMessage("");
-                    }}
-                    disabled={!message.trim()}
-                    data-testid="button-send-message"
-                  >
-                    <Send className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            </Card>
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col">
+        {/* Header */}
+        <div className="border-b border-border bg-card/50 p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-lg font-bold text-foreground">Lobbies Disponíveis</h1>
+              <p className="text-xs text-muted-foreground">
+                {mockTeams.filter(t => !t.isFull).length} times aguardando jogadores
+              </p>
+            </div>
           </div>
         </div>
+
+        {/* Lobby Grid */}
+        <ScrollArea className="flex-1">
+          <div className="p-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+              {mockTeams.map((team, index) => (
+                <LobbyCard
+                  key={index}
+                  {...team}
+                  onJoin={() => console.log('Join team:', team.teamName)}
+                />
+              ))}
+            </div>
+          </div>
+        </ScrollArea>
       </div>
     </div>
   );

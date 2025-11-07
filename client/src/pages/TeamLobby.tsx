@@ -14,11 +14,17 @@ export default function TeamLobby() {
   const [levelRange, setLevelRange] = useState([1, 21]);
 
   const teamMembers = [
-    { id: "1", name: "pava", rank: 10, badges: ["VET", "TOP"], isCaptain: true },
+    {
+      id: "1",
+      name: "pava",
+      rank: 10,
+      badges: ["VET", "TOP"],
+      isCaptain: true,
+    },
     { id: "2", name: "p334r", rank: 8, badges: ["PRO"] },
     { id: "3", name: "p334r", rank: 7, badges: ["ACE"] },
     { id: "4", name: "francisco", rank: 9, badges: ["MVP"] },
-    { id: "5", name: "GQn~", rank: 11, badges: ["GC"] }
+    { id: "5", name: "GQn~", rank: 11, badges: ["GC"] },
   ];
 
   const mockTeams = [
@@ -29,8 +35,8 @@ export default function TeamLobby() {
       members: [
         { id: "1", name: "Oxx", rank: 10 },
         { id: "2", name: "P2", rank: 8 },
-        { id: "3", name: "P3", rank: 7 }
-      ]
+        { id: "3", name: "P3", rank: 7 },
+      ],
     },
     {
       teamName: "Time Gaia",
@@ -41,9 +47,9 @@ export default function TeamLobby() {
         { id: "5", name: "P5", rank: 11 },
         { id: "6", name: "P6", rank: 10 },
         { id: "7", name: "P7", rank: 9 },
-        { id: "8", name: "P8", rank: 8 }
+        { id: "8", name: "P8", rank: 8 },
       ],
-      isFull: false
+      isFull: false,
     },
     {
       teamName: "Time GstrHenrique",
@@ -54,10 +60,10 @@ export default function TeamLobby() {
         { id: "10", name: "P10", rank: 13 },
         { id: "11", name: "P11", rank: 12 },
         { id: "12", name: "P12", rank: 11 },
-        { id: "13", name: "P13", rank: 10 }
+        { id: "13", name: "P13", rank: 10 },
       ],
       isFull: true,
-      isLocked: true
+      isLocked: true,
     },
     {
       teamName: "Time M C Z A O",
@@ -68,10 +74,10 @@ export default function TeamLobby() {
         { id: "15", name: "P15", rank: 10 },
         { id: "16", name: "P16", rank: 9 },
         { id: "17", name: "P17", rank: 8 },
-        { id: "18", name: "P18", rank: 7 }
+        { id: "18", name: "P18", rank: 7 },
       ],
-      isFull: true
-    }
+      isFull: true,
+    },
   ];
 
   return (
@@ -91,8 +97,8 @@ export default function TeamLobby() {
             <p className="text-xs text-muted-foreground">Servidor da partida</p>
           </div>
 
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             className="w-full uppercase font-bold gap-2 bg-primary"
             data-testid="button-find-match"
           >
@@ -142,7 +148,10 @@ export default function TeamLobby() {
                     </div>
                     <div className="flex items-center gap-1 mt-0.5">
                       {member.badges.map((badge, i) => (
-                        <Badge key={i} className="h-3 text-[8px] px-1 py-0 bg-primary/20 text-primary border-primary/30">
+                        <Badge
+                          key={i}
+                          className="h-3 text-[8px] px-1 py-0 bg-primary/20 text-primary border-primary/30"
+                        >
                           {badge}
                         </Badge>
                       ))}
@@ -157,7 +166,12 @@ export default function TeamLobby() {
 
             {/* Level Restriction */}
             <div className="space-y-2 pt-2">
-              <Label className="text-xs font-semibold" data-testid="label-level-restriction">Restrição de nível</Label>
+              <Label
+                className="text-xs font-semibold"
+                data-testid="label-level-restriction"
+              >
+                Restrição de nível
+              </Label>
               <div className="space-y-2">
                 <Slider
                   min={1}
@@ -177,7 +191,9 @@ export default function TeamLobby() {
 
             {/* Level Notification */}
             <div className="space-y-2 pt-2">
-              <Label className="text-xs font-semibold">Notificação por level</Label>
+              <Label className="text-xs font-semibold">
+                Notificação por level
+              </Label>
               <div className="grid grid-cols-3 gap-1">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((level) => (
                   <Button
@@ -216,9 +232,12 @@ export default function TeamLobby() {
         <div className="border-b border-border bg-card/50 p-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-lg font-bold text-foreground">Lobbies Disponíveis</h1>
+              <h1 className="text-lg font-bold text-foreground">
+                Lobbies Disponíveis
+              </h1>
               <p className="text-xs text-muted-foreground">
-                {mockTeams.filter(t => !t.isFull).length} times aguardando jogadores
+                {mockTeams.filter((t) => !t.isFull).length} times aguardando
+                jogadores
               </p>
             </div>
           </div>
@@ -232,7 +251,7 @@ export default function TeamLobby() {
                 <LobbyCard
                   key={index}
                   {...team}
-                  onJoin={() => console.log('Join team:', team.teamName)}
+                  onJoin={() => console.log("Join team:", team.teamName)}
                 />
               ))}
             </div>
